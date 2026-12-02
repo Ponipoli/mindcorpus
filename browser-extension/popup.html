@@ -1,0 +1,33 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  body { width: 280px; margin: 0; padding: 14px; background: #000; color: #e6e6e6; font: 13px/1.4 system-ui, sans-serif; }
+  h1 { font-size: 15px; margin: 0 0 10px; font-weight: 600; }
+  .row { display: flex; align-items: center; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #1a1a1a; }
+  .muted { color: #8a8a8a; font-size: 12px; }
+  input[type=text] { width: 100%; box-sizing: border-box; background: #0b0b0b; color: #eee; border: 1px solid #2a2a2a; border-radius: 4px; padding: 6px; font: 12px monospace; }
+  button { background: #fff; color: #000; border: 0; border-radius: 4px; padding: 5px 10px; font-weight: 600; cursor: pointer; }
+  button.ghost { background: transparent; color: #ccc; border: 1px solid #333; }
+  .err { color: #ff8a80; font-size: 12px; margin-top: 6px; }
+  .ok { color: #9be39b; }
+  #count { font-size: 22px; font-weight: 600; }
+</style>
+</head>
+<body>
+  <h1>Mindcorpus capture</h1>
+  <div id="connect">
+    <div class="muted">Paste the connection code from Mindcorpus → Settings → Sources → Browser capture.</div>
+    <input type="text" id="code" placeholder="47821:…">
+    <div style="margin-top:6px"><button id="save">Connect</button> <span id="cstate" class="muted"></span></div>
+  </div>
+  <div style="margin-top:12px" class="muted">Save chats from these sites (off until you switch them on):</div>
+  <div id="sites"></div>
+  <div class="row"><span>Pause recording</span><input type="checkbox" id="paused"></div>
+  <div style="margin-top:10px"><span id="count">0</span> <span class="muted">messages saved today</span></div>
+  <div id="err" class="err"></div>
+  <script src="sites.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

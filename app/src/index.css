@@ -1,0 +1,277 @@
+@import "tailwindcss";
+
+@import "@fontsource-variable/inter";
+
+@theme {
+  /* black, neutral greys and white only; colour lives in the data (brain, source tags) */
+  --color-ink-950: #000000;
+  --color-ink-900: #050505;
+  --color-ink-850: #0a0a0a;
+  --color-ink-800: #101010;
+  --color-ink-700: #181818;
+  --color-ink-600: #222222;
+  --color-ink-500: #2e2e2e;
+  --color-ink-400: #3a3a3a;
+  --color-ink-300: #555555;
+  --color-mist-500: #666666;
+  --color-mist-400: #8a8a8a;
+  --color-mist-300: #b0b0b0;
+  --color-mist-200: #d6d6d6;
+  --color-mist-100: #f2f2f2;
+  /* former accent colours, now neutral so no part of the UI glows */
+  --color-teal-glow: #ffffff;
+  --color-violet-glow: #c8c8c8;
+  --color-black: #000000;
+  --color-white: #ffffff;
+  /* status colours */
+  --color-ok-bg: #0b130b;
+  --color-ok-line: #2c3a2c;
+  --color-ok-fg: #9be39b;
+  --color-warn-bg: #1a1608;
+  --color-warn-line: #3a3320;
+  --color-warn-fg: #f0d999;
+  --color-bad-bg: #2a1010;
+  --color-bad-line: #4a2020;
+  --color-bad-fg: #ff8a80;
+  --font-sans: "Inter Variable", "Segoe UI", Arial, sans-serif;
+  --font-display: "Inter Variable", "Segoe UI", Arial, sans-serif;
+  --font-mono: "Cascadia Code", Consolas, monospace;
+}
+
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  background: var(--color-black);
+  color: var(--color-mist-200);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  letter-spacing: -0.003em;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+* { scrollbar-width: thin; scrollbar-color: var(--color-ink-500) transparent; }
+::selection { background: color-mix(in oklab, var(--color-white) 18%, transparent); }
+
+/* flat panels: no blur, no gradient */
+.glass { background: var(--color-ink-850); border: 1px solid var(--color-ink-700); }
+.hairline { border-color: var(--color-ink-700); }
+.text-gradient { color: var(--color-white); }
+.prose-mc p { margin: 0 0 0.7em; line-height: 1.65; }
+.prose-mc ul, .prose-mc ol { margin: 0 0 0.8em; padding-left: 1.3em; }
+.prose-mc ul { list-style: disc; }
+.prose-mc ol { list-style: decimal; }
+.prose-mc li { margin: 0.2em 0; line-height: 1.55; }
+.prose-mc strong { color: var(--color-mist-100); font-weight: 600; }
+.prose-mc code { font-family: var(--font-mono); font-size: 0.9em; background: var(--color-ink-700); padding: 0.1em 0.35em; border-radius: 4px; }
+.prose-mc pre { background: var(--color-ink-850); border: 1px solid var(--color-ink-700); padding: 0.8em; border-radius: 8px; overflow-x: auto; margin: 0 0 0.8em; }
+.prose-mc pre code { background: none; padding: 0; }
+.prose-mc h1, .prose-mc h2, .prose-mc h3 { color: var(--color-mist-100); font-weight: 600; margin: 0.8em 0 0.4em; }
+.prose-mc a { color: var(--color-white); text-decoration: underline; text-underline-offset: 2px; text-decoration-color: var(--color-ink-300); }
+
+@keyframes shimmer { 0% { background-position: -400px 0 } 100% { background-position: 400px 0 } }
+.skeleton {
+  background: linear-gradient(90deg, var(--color-ink-850) 0%, var(--color-ink-700) 50%, var(--color-ink-850) 100%);
+  background-size: 800px 100%;
+  animation: shimmer 1.6s infinite linear;
+  border-radius: 6px;
+}
+@keyframes pulse-dot { 0%,100% { opacity: .35 } 50% { opacity: 1 } }
+.pulse-dot { animation: pulse-dot 1.4s ease-in-out infinite; }
+.cite {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 1.4em; height: 1.4em; padding: 0 0.3em; margin: 0 0.1em;
+  font-size: 0.7em; font-weight: 600; border-radius: 3px; vertical-align: 0.15em;
+  background: var(--color-ink-700); color: var(--color-mist-100); cursor: pointer; border: 1px solid var(--color-ink-500);
+  font-variant-numeric: tabular-nums;
+}
+.cite:hover { background: var(--color-white); color: var(--color-black); }
+
+/* Themes (Settings → Look & lock). Dark is the default in @theme above. */
+:root[data-theme="light"] {
+  --color-black: #ffffff;
+  --color-ink-950: #ffffff;
+  --color-ink-900: #fafafa;
+  --color-ink-850: #f6f6f6;
+  --color-ink-800: #f0f0f0;
+  --color-ink-700: #e5e5e5;
+  --color-ink-600: #d9d9d9;
+  --color-ink-500: #c9c9c9;
+  --color-ink-400: #b0b0b0;
+  --color-ink-300: #949494;
+  --color-mist-500: #8a8a8a;
+  --color-mist-400: #666666;
+  --color-mist-300: #474747;
+  --color-mist-200: #2a2a2a;
+  --color-mist-100: #141414;
+  --color-white: #000000;
+  --color-teal-glow: #000000;
+  --color-violet-glow: #3a3a3a;
+  --color-ok-bg: #e8f6ea;
+  --color-ok-line: #9fd3a5;
+  --color-ok-fg: #1c6b27;
+  --color-warn-bg: #fff5d6;
+  --color-warn-line: #e3c77a;
+  --color-warn-fg: #6b4e00;
+  --color-bad-bg: #fdeaea;
+  --color-bad-line: #e5a2a2;
+  --color-bad-fg: #b3261e;
+}
+:root[data-theme="warm"] {
+  --color-black: #14110d;
+  --color-ink-950: #14110d;
+  --color-ink-900: #181410;
+  --color-ink-850: #1d1914;
+  --color-ink-800: #231e18;
+  --color-ink-700: #2b251e;
+  --color-ink-600: #352d25;
+  --color-ink-500: #41382d;
+  --color-ink-400: #54493b;
+  --color-ink-300: #6f6250;
+  --color-mist-500: #7f725f;
+  --color-mist-400: #a39580;
+  --color-mist-300: #c4b59e;
+  --color-mist-200: #e0d4c0;
+  --color-mist-100: #f5ecdd;
+  --color-white: #fff8ec;
+  --color-teal-glow: #ffd9a0;
+  --color-violet-glow: #e0c49a;
+  --color-ok-bg: #141a0e;
+  --color-ok-line: #3a4a2a;
+  --color-ok-fg: #b8e39b;
+  --color-warn-bg: #241a08;
+  --color-warn-line: #4a3a1c;
+  --color-warn-fg: #f5d58a;
+  --color-bad-bg: #2a120e;
+  --color-bad-line: #55261c;
+  --color-bad-fg: #ff9a80;
+}
+:root[data-theme="cool"] {
+  --color-black: #0a0e15;
+  --color-ink-950: #0a0e15;
+  --color-ink-900: #0e131c;
+  --color-ink-850: #121824;
+  --color-ink-800: #17202d;
+  --color-ink-700: #1d2837;
+  --color-ink-600: #253243;
+  --color-ink-500: #2f3e53;
+  --color-ink-400: #3f526d;
+  --color-ink-300: #5a6d8b;
+  --color-mist-500: #6a7a94;
+  --color-mist-400: #8b9bb4;
+  --color-mist-300: #afbcd1;
+  --color-mist-200: #cfd8e7;
+  --color-mist-100: #e9eef7;
+  --color-white: #f5f8ff;
+  --color-teal-glow: #a8d4ff;
+  --color-violet-glow: #b9c3ff;
+  --color-ok-bg: #0b1712;
+  --color-ok-line: #24443a;
+  --color-ok-fg: #8fe3c0;
+  --color-warn-bg: #1a170a;
+  --color-warn-line: #3d3620;
+  --color-warn-fg: #f0dc99;
+  --color-bad-bg: #24101a;
+  --color-bad-line: #4a2034;
+  --color-bad-fg: #ff8aa8;
+}
+:root[data-theme="sepia"] {
+  --color-black: #f4ecd8;
+  --color-ink-950: #f4ecd8;
+  --color-ink-900: #f0e7d1;
+  --color-ink-850: #ebe1c8;
+  --color-ink-800: #e5d9bd;
+  --color-ink-700: #dccfb0;
+  --color-ink-600: #d0c19f;
+  --color-ink-500: #c1b08b;
+  --color-ink-400: #a8956f;
+  --color-ink-300: #8f7c58;
+  --color-mist-500: #8a785a;
+  --color-mist-400: #6e5e43;
+  --color-mist-300: #54472f;
+  --color-mist-200: #3c311f;
+  --color-mist-100: #2a2114;
+  --color-white: #1e170c;
+  --color-teal-glow: #5a3a10;
+  --color-violet-glow: #6e4e24;
+  --color-ok-bg: #e4ecc8;
+  --color-ok-line: #a9bb7c;
+  --color-ok-fg: #3c5a14;
+  --color-warn-bg: #f5e2b0;
+  --color-warn-line: #d3b06a;
+  --color-warn-fg: #6b4800;
+  --color-bad-bg: #f3d6c8;
+  --color-bad-line: #d29a82;
+  --color-bad-fg: #9a2f14;
+}
+:root[data-theme="contrast"] {
+  --color-black: #000000;
+  --color-ink-950: #000000;
+  --color-ink-900: #000000;
+  --color-ink-850: #000000;
+  --color-ink-800: #0d0d0d;
+  --color-ink-700: #7a7a7a;
+  --color-ink-600: #9a9a9a;
+  --color-ink-500: #b8b8b8;
+  --color-ink-400: #d0d0d0;
+  --color-ink-300: #e6e6e6;
+  --color-mist-500: #d8d8d8;
+  --color-mist-400: #ececec;
+  --color-mist-300: #ffffff;
+  --color-mist-200: #ffffff;
+  --color-mist-100: #ffffff;
+  --color-white: #ffffff;
+  --color-teal-glow: #ffff00;
+  --color-violet-glow: #ffff00;
+  --color-ok-bg: #002200;
+  --color-ok-line: #00ff66;
+  --color-ok-fg: #66ff99;
+  --color-warn-bg: #222200;
+  --color-warn-line: #ffff00;
+  --color-warn-fg: #ffff66;
+  --color-bad-bg: #220000;
+  --color-bad-line: #ff4444;
+  --color-bad-fg: #ff8080;
+}
+:root[data-theme="light"], :root[data-theme="sepia"] { color-scheme: light; }
+
+/* The brain glows on a dark canvas, so in light themes its page keeps the dark colours. */
+:root[data-theme="light"] .force-dark, :root[data-theme="sepia"] .force-dark {
+  --color-ink-950: #000000;
+  --color-ink-900: #050505;
+  --color-ink-850: #0a0a0a;
+  --color-ink-800: #101010;
+  --color-ink-700: #181818;
+  --color-ink-600: #222222;
+  --color-ink-500: #2e2e2e;
+  --color-ink-400: #3a3a3a;
+  --color-ink-300: #555555;
+  --color-mist-500: #666666;
+  --color-mist-400: #8a8a8a;
+  --color-mist-300: #b0b0b0;
+  --color-mist-200: #d6d6d6;
+  --color-mist-100: #f2f2f2;
+  --color-teal-glow: #ffffff;
+  --color-violet-glow: #c8c8c8;
+  --color-black: #000000;
+  --color-white: #ffffff;
+  --color-ok-bg: #0b130b;
+  --color-ok-line: #2c3a2c;
+  --color-ok-fg: #9be39b;
+  --color-warn-bg: #1a1608;
+  --color-warn-line: #3a3320;
+  --color-warn-fg: #f0d999;
+  --color-bad-bg: #2a1010;
+  --color-bad-line: #4a2020;
+  --color-bad-fg: #ff8a80;
+  color-scheme: dark;
+}
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Settings pages (Linear-style): sentence-case section titles with room above them */
+.settings-body section { margin-bottom: 2.25rem; }
+.settings-body section > div:first-child { margin-bottom: 0.75rem; }
+.settings-body section > div:first-child h3 {
+  text-transform: none; letter-spacing: -0.005em; font-size: 14px; font-weight: 500; color: var(--color-mist-100);
+}

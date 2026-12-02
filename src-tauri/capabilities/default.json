@@ -1,0 +1,6 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "windows": ["main", "capture", "daily"],
+  "permissions": ["core:default", "core:window:allow-hide", "dialog:default", "opener:default", "global-shortcut:allow-register", "global-shortcut:allow-unregister", "global-shortcut:allow-is-registered"]
+}

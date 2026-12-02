@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Mindcorpus capture",
+  "version": "0.1.0",
+  "description": "Saves your chats on claude.ai, ChatGPT and Gemini into your local Mindcorpus brain. Only on sites you switch on; nothing goes anywhere but your own computer.",
+  "permissions": ["storage", "scripting"],
+  "host_permissions": ["http://127.0.0.1/*"],
+  "optional_host_permissions": ["https://claude.ai/*", "https://chatgpt.com/*", "https://chat.openai.com/*", "https://gemini.google.com/*"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_popup": "popup.html", "default_title": "Mindcorpus capture" }
+}
