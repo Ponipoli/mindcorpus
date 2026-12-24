@@ -73,6 +73,9 @@ cd src-tauri && cargo build --release
     unit test pass on Linux; all 40 `cargo test --lib` tests pass.
 - `src-tauri/src/lib.rs`
   - Removed an unused `tauri::Manager` import on non-Windows (build warning).
+  - `show_main_window` re-maps the window (hide + show) on Linux: on Wayland an already
+    mapped window cannot raise itself without an activation token, so clicking the desktop
+    icon or the tray item while Mindcorpus sits in the background showed nothing.
 - UI text no longer says "Windows Credential Manager" / "Windows computers" where the
   behaviour is actually cross-platform.
 

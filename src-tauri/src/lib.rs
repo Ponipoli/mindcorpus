@@ -207,8 +207,15 @@ pub fn show_main_window() -> bool {
     use tauri::Manager;
     match APP.get().and_then(|a| a.get_webview_window("main")) {
         Some(w) => {
-            let _ = w.unminimize();
+            // On Wayland an already-mapped window cannot raise itself without an activation token.
+            // Re-mapping it (hide, then show) makes the compositor present it again like a new window,
+            // so clicking the desktop icon or the tray item actually brings Mindcorpus to the front.
+            #[cfg(all(unix, not(target_os = "macos")))]
+            {
+                let _ = w.hide();
+            }
             let _ = w.show();
+            let _ = w.unminimize();
             let _ = w.set_focus();
             true
         }
@@ -268,11 +275,8 @@ pub fn run() {
     let shortcut = backend.state.config().capture_shortcut;
 
     tauri::Builder::default()
-        .plugin(tauri_plugin_single_instance::init(|app, _, _| {
-            if let Some(w) = app.get_webview_window("main") {
-                let _ = w.show();
-                let _ = w.set_focus();
-            }
+        .plugin(tauri_plugin_single_instance::init(|_app, _, _| {
+            show_main_window();
         }))
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_opener::init())
@@ -315,10 +319,7 @@ pub fn run() {
             let menu = Menu::with_items(app, &[&show, &cap, &quit])?;
             let mut tray = TrayIconBuilder::new().menu(&menu).tooltip("Mindcorpus — indexing in the background").on_menu_event(|app, e| match e.id.as_ref() {
                 "show" => {
-                    if let Some(w) = app.get_webview_window("main") {
-                        let _ = w.show();
-                        let _ = w.set_focus();
-                    }
+                    show_main_window();
                 }
                 "capture" => show_capture(app),
                 "quit" => app.exit(0),
