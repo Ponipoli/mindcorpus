@@ -149,8 +149,25 @@ fn toml_block(exe: &str) -> String {
 }
 
 fn claude_cli() -> Option<PathBuf> {
-    let p = dirs::data_dir()?.join("npm").join("claude.cmd");
-    p.exists().then_some(p)
+    #[cfg(windows)]
+    {
+        let p = dirs::data_dir()?.join("npm").join("claude.cmd");
+        return p.exists().then_some(p);
+    }
+    #[cfg(not(windows))]
+    {
+        // npm global installs, the native installer and distro packages all end up on PATH.
+        let mut cands = vec![
+            home().join(".local").join("bin").join("claude"),
+            home().join(".npm-global").join("bin").join("claude"),
+            PathBuf::from("/usr/local/bin/claude"),
+            PathBuf::from("/usr/bin/claude"),
+        ];
+        if let Some(path) = std::env::var_os("PATH") {
+            cands.extend(std::env::split_paths(&path).map(|d| d.join("claude")));
+        }
+        cands.into_iter().find(|p| p.is_file())
+    }
 }
 
 fn run_claude(args: &[&str]) -> Result<String> {
@@ -368,14 +385,18 @@ fn enc(s: &str) -> String {
 }
 
 fn open_url(url: &str) -> Result<()> {
-    let mut cmd = std::process::Command::new("rundll32.exe");
-    cmd.args(["url.dll,FileProtocolHandler", url]);
     #[cfg(windows)]
     {
+        let mut cmd = std::process::Command::new("rundll32.exe");
+        cmd.args(["url.dll,FileProtocolHandler", url]);
         use std::os::windows::process::CommandExt;
         cmd.creation_flags(0x0800_0000);
+        cmd.spawn()?;
     }
-    cmd.spawn()?;
+    #[cfg(target_os = "macos")]
+    std::process::Command::new("open").arg(url).spawn()?;
+    #[cfg(all(unix, not(target_os = "macos")))]
+    std::process::Command::new("xdg-open").arg(url).spawn()?;
     Ok(())
 }
 
@@ -385,15 +406,21 @@ fn spawn(exe: &Path, args: &[&str]) -> Result<()> {
 }
 
 /// Does `image` have a window whose title contains `needle` (lower-case)?
+#[cfg(windows)]
 fn window_open(image: &str, needle: &str) -> bool {
     let mut cmd = std::process::Command::new("tasklist");
     cmd.args(["/v", "/fo", "csv", "/nh", "/fi", &format!("imagename eq {image}")]);
-    #[cfg(windows)]
     {
         use std::os::windows::process::CommandExt;
         cmd.creation_flags(0x0800_0000);
     }
     cmd.output().map(|o| String::from_utf8_lossy(&o.stdout).to_lowercase().lines().any(|l| l.contains(needle))).unwrap_or(false)
+}
+
+/// Windows-only helper (only used by the Cursor launch path below).
+#[cfg(not(windows))]
+fn window_open(_image: &str, _needle: &str) -> bool {
+    false
 }
 
 pub struct Launched {

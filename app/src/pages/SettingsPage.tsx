@@ -167,7 +167,7 @@ function AiTab() {
               <div className="flex items-center gap-3">
                 <span className="h-2 w-2 rounded-full bg-white" />
                 <span className="text-white text-[14px]">{info.data.label}</span>
-                <span className="text-mist-400">key in Windows Credential Manager</span>
+                <span className="text-mist-400">key in the system keychain</span>
                 <div className="ml-auto flex gap-2">
                   <Button size="sm" variant="outline" onClick={runTest}>Test</Button>
                   <Button size="sm" variant="ghost" onClick={() => setReplacing(true)}>Use a different key</Button>
@@ -196,7 +196,7 @@ function AiTab() {
               </div>
               {provider === 'openai_compat' && <Input value={url} onChange={(e) => setUrl(e.target.value)} placeholder="Server URL, e.g. https://api.together.xyz/v1" className="w-full" />}
               {err && <div className="text-[12px] text-bad-fg">{err}</div>}
-              <div className="text-[12px] text-mist-400 leading-relaxed">Anthropic, OpenAI, Google Gemini, OpenRouter, Groq, xAI, DeepSeek, Mistral, or any OpenAI-compatible server. The key is checked with the provider, then stored in Windows Credential Manager, not in Mindcorpus files.</div>
+              <div className="text-[12px] text-mist-400 leading-relaxed">Anthropic, OpenAI, Google Gemini, OpenRouter, Groq, xAI, DeepSeek, Mistral, or any OpenAI-compatible server. The key is checked with the provider, then stored in the system keychain (Windows Credential Manager, macOS Keychain or GNOME Keyring), not in Mindcorpus files.</div>
             </div>
           )}
         </Card>

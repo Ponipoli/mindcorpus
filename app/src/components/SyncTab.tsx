@@ -40,7 +40,7 @@ export function SyncTab() {
   }
   const folderRow = (
     <div className="flex gap-2 items-center">
-      <Input value={folder} onChange={(e) => setFolder(e.target.value)} placeholder="Sync folder, e.g. C:\Users\you\OneDrive" className="flex-1 h-8 text-[12.5px]" />
+      <Input value={folder} onChange={(e) => setFolder(e.target.value)} placeholder="Sync folder, e.g. ~/OneDrive" className="flex-1 h-8 text-[12.5px]" />
       <Button size="sm" variant="outline" onClick={pick}>Choose…</Button>
     </div>
   )
@@ -59,7 +59,7 @@ export function SyncTab() {
     <>
       <Section title="Encrypted sync">
         <p className="text-[12.5px] text-mist-400 mb-3">
-          Keeps your brain the same on several Windows computers through a folder you already sync (OneDrive, Dropbox, iCloud Drive, Proton Drive, a USB stick). Everything written there is encrypted with AES-256-GCM first; the cloud service only sees unreadable files. Your passphrase and recovery words never go into the folder. Sync never deletes an entry: deletions travel as flags, and every version is kept.
+          Keeps your brain the same on several computers through a folder you already sync (OneDrive, Dropbox, iCloud Drive, Proton Drive, Syncthing, a USB stick). Everything written there is encrypted with AES-256-GCM first; the cloud service only sees unreadable files. Your passphrase and recovery words never go into the folder. Sync never deletes an entry: deletions travel as flags, and every version is kept.
         </p>
         {configured ? (
           <div className="space-y-2 text-[12.5px]">

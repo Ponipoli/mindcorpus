@@ -5,7 +5,8 @@
 //!   (the recovery kit is the key itself, written as words).
 //! - The user's passphrase goes through Argon2id; the result encrypts a copy of the vault key in the folder
 //!   (`key-passphrase.json`), so the passphrase can also restore. The passphrase itself is never stored or written.
-//! - On this computer the vault key sits in Windows Credential Manager (like the AI keys), so sync runs unattended.
+//! - On this computer the vault key sits in the OS credential store (Windows Credential Manager, macOS Keychain,
+//!   or GNOME Keyring / Secret Service / keyutils on Linux) like the AI keys, so sync runs unattended.
 //! - Pairing: machine 1 shows 6 random BIP39 words (66 bits); Argon2id(words) encrypts the vault key into a
 //!   `pair-*.json` that expires after 15 minutes. Machine 2 types the words and reads it.
 //!

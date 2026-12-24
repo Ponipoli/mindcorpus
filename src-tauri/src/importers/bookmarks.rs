@@ -7,13 +7,32 @@ use std::path::{Path, PathBuf};
 
 pub fn candidates() -> Vec<(String, PathBuf)> {
     let mut out = Vec::new();
-    if let Some(local) = dirs::data_local_dir() {
-        for (name, rel) in [
-            ("Chrome", "Google/Chrome/User Data/Default/Bookmarks"),
-            ("Edge", "Microsoft/Edge/User Data/Default/Bookmarks"),
-            ("Brave", "BraveSoftware/Brave-Browser/User Data/Default/Bookmarks"),
-        ] {
-            let p = local.join(rel);
+    #[cfg(windows)]
+    let table: &[(&str, &str)] = &[
+        ("Chrome", "Google/Chrome/User Data/Default/Bookmarks"),
+        ("Edge", "Microsoft/Edge/User Data/Default/Bookmarks"),
+        ("Brave", "BraveSoftware/Brave-Browser/User Data/Default/Bookmarks"),
+    ];
+    #[cfg(target_os = "macos")]
+    let table: &[(&str, &str)] = &[
+        ("Chrome", "Google/Chrome/Default/Bookmarks"),
+        ("Edge", "Microsoft Edge/Default/Bookmarks"),
+        ("Brave", "BraveSoftware/Brave-Browser/Default/Bookmarks"),
+    ];
+    #[cfg(all(unix, not(target_os = "macos")))]
+    let table: &[(&str, &str)] = &[
+        ("Chrome", "google-chrome/Default/Bookmarks"),
+        ("Chromium", "chromium/Default/Bookmarks"),
+        ("Edge", "microsoft-edge/Default/Bookmarks"),
+        ("Brave", "BraveSoftware/Brave-Browser/Default/Bookmarks"),
+    ];
+    #[cfg(any(windows, target_os = "macos"))]
+    let base = dirs::data_local_dir();
+    #[cfg(all(unix, not(target_os = "macos")))]
+    let base = dirs::config_dir();
+    if let Some(base) = base {
+        for (name, rel) in table {
+            let p = base.join(rel);
             if p.exists() {
                 out.push((name.to_string(), p));
             }

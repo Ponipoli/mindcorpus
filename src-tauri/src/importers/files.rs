@@ -25,12 +25,14 @@ pub fn is_sensitive(path: &Path) -> bool {
     if DIRS.iter().any(|d| p.contains(d)) {
         return true;
     }
-    let name = path.file_name().map(|n| n.to_string_lossy().to_lowercase()).unwrap_or_default();
+    // Derive the file name from the normalized string, not the OS `Path` helpers: on Linux a
+    // Windows-style path (e.g. from a conversation's cwd) has no separators for `Path`.
+    let name = p.trim_end_matches('/').rsplit('/').next().unwrap_or("").to_string();
     const NAMES: &[&str] = &["id_rsa", "id_ed25519", "id_ecdsa", ".env", ".env.local", ".env.production", ".npmrc", ".pypirc", ".netrc", "credentials", "credentials.json", "login data", "cookies", "web data", "key4.db", "logins.json", "secrets.json", "secrets.yaml", ".git-credentials"];
     if NAMES.contains(&name.as_str()) || name.starts_with(".env.") {
         return true;
     }
-    let ext = path.extension().map(|e| e.to_string_lossy().to_lowercase()).unwrap_or_default();
+    let ext = name.rsplit_once('.').map(|(_, e)| e.to_string()).unwrap_or_default();
     matches!(ext.as_str(), "pem" | "key" | "p12" | "pfx" | "kdbx" | "keychain" | "gpg" | "asc" | "ovpn")
 }
 

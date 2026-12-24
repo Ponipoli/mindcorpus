@@ -192,9 +192,9 @@ static APP: std::sync::OnceLock<tauri::AppHandle> = std::sync::OnceLock::new();
 
 /// Native handle of the main window, for system dialogs (Windows Hello) that must sit on top of it.
 pub fn main_window_hwnd() -> Option<isize> {
-    use tauri::Manager;
     #[cfg(windows)]
     {
+        use tauri::Manager;
         let w = APP.get()?.get_webview_window("main")?;
         return w.hwnd().ok().map(|h| h.0 as isize);
     }

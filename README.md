@@ -22,7 +22,9 @@ Everything is stored on your computer (`%LOCALAPPDATA%\Mindcorpus`). Nothing is 
 
 ## Running
 
-Requirements: Node 20+, Rust (stable, MSVC on Windows), WebView2 (bundled with Windows 11), [Ollama](https://ollama.com) with:
+**Linux:** see [README-LINUX.md](README-LINUX.md). `scripts/install-linux.sh` builds the app and installs it into `~/.local`.
+
+Windows: Requirements: Node 20+, Rust (stable, MSVC on Windows), WebView2 (bundled with Windows 11), [Ollama](https://ollama.com) with:
 
 ```powershell
 ollama pull nomic-embed-text
