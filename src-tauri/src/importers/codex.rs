@@ -12,7 +12,9 @@ pub fn default_root() -> Option<PathBuf> {
 }
 
 pub fn list_files(root: &Path) -> Vec<PathBuf> {
-    walkdir::WalkDir::new(root)
+    // Follow a symlinked root (e.g. ~/.codex/sessions kept in a central folder).
+    let root = std::fs::canonicalize(root).unwrap_or_else(|_| root.to_path_buf());
+    walkdir::WalkDir::new(&root)
         .into_iter()
         .filter_map(|e| e.ok())
         .filter(|e| e.file_type().is_file() && e.path().extension().is_some_and(|x| x == "jsonl"))

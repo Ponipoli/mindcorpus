@@ -12,7 +12,9 @@ pub fn default_root() -> Option<PathBuf> {
 }
 
 pub fn list_files(root: &Path) -> Vec<PathBuf> {
-    walkdir::WalkDir::new(root)
+    // Follow a symlinked root (e.g. ~/.claude/projects kept in a central folder).
+    let root = std::fs::canonicalize(root).unwrap_or_else(|_| root.to_path_buf());
+    walkdir::WalkDir::new(&root)
         .max_depth(2)
         .into_iter()
         .filter_map(|e| e.ok())
